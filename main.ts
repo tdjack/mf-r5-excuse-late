@@ -11,6 +11,11 @@ const beats: readonly string[] = [
 
 const line: string = beats[0] + " \u2014 " + beats[1] + ", " + beats[2] + ".";
 
+// Coordinator revision: the count and the breakup turn must both survive.
+if (!line.includes("eleven times") || !line.endsWith("gave it space.")) {
+  throw new Error("punch beats missing");
+}
+
 if (line.length < 1 || line.length > 200) {
   throw new Error(`line length ${line.length} out of range`);
 }
