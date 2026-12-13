@@ -11,7 +11,9 @@ const beats: readonly string[] = [
 
 const line: string = beats[0] + " \u2014 " + beats[1] + ", " + beats[2] + ".";
 
-// Coordinator revision: the count and the breakup turn must both survive.
+// Coordinator revision: the count and the breakup turn must both survive,
+// and the apology must open the line so the excuse reads instantly.
+if (!line.startsWith("Sorry I'm late")) throw new Error("apology missing");
 if (!line.includes("eleven times") || !line.endsWith("gave it space.")) {
   throw new Error("punch beats missing");
 }
